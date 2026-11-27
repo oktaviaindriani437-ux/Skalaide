@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#151A3D">
+<title>SkalaIde · Validasi Ide UMKM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+</head>
+<body>
+<a class="skip no-print" href="#main">Lewati ke konten</a>
+
+<div class="shell">
+
+  <!-- ===== Sidebar ===== -->
+  <header class="side no-print">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="2" y="2" width="16" height="16" rx="3" class="q q2"/>
+        <rect x="22" y="2" width="16" height="16" rx="3" class="q q1"/>
+        <rect x="2" y="22" width="16" height="16" rx="3" class="q q4"/>
+        <rect x="22" y="22" width="16" height="16" rx="3" class="q q3"/>
+        <circle cx="30" cy="10" r="4.5" class="dotm"/>
+      </svg>
+      <div><b>SkalaIde</b><small>XI PPLG 3 · Validasi UMKM</small></div>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Buka menu" aria-controls="tbPanel"><i class="bi bi-list"></i></button>
+
+    <div class="tb-panel" id="tbPanel">
+      <nav id="nav" aria-label="Menu utama">
+        <button data-go="beranda"><i class="bi bi-house-door"></i><span>Beranda</span></button>
+        <button data-go="dashboard"><i class="bi bi-speedometer2"></i><span>Dashboard</span></button>
+        <button data-go="input"><i class="bi bi-plus-square"></i><span>Input Ide</span></button>
+        <button data-go="tabel"><i class="bi bi-table"></i><span>Tabel Validasi</span></button>
+        <button data-go="grafik"><i class="bi bi-bullseye"></i><span>Grafik Matriks</span></button>
+        <button data-go="survei"><i class="bi bi-chat-square-text"></i><span>Survei &amp; Pilihan</span></button>
+        <button data-go="laporan"><i class="bi bi-file-earmark-text"></i><span>Laporan</span></button>
+      </nav>
+      <div class="tb-actions">
+        <button class="btn-out" data-act="preset"><i class="bi bi-arrow-counterclockwise"></i> Muat LKPD 5</button>
+        <button class="btn-amber" data-act="print"><i class="bi bi-printer"></i> Cetak PDF</button>
+      </div>
+      <p class="side-credit" id="sideCredit">Andini Novriani, Reisya Auliaul Jannah, Nursyifa Fauziah, Oktavia Indriani</p>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+
+    <!-- ===== Beranda ===== -->
+    <section id="beranda" class="sec">
+      <div class="hero">
+        <div class="hero-copy">
+          <h1>Ide mana yang paling layak dikerjakan lebih dulu?</h1>
+          <p class="lead">SkalaIde menimbang setiap ide sistem pemesanan UMKM dengan dua pertanyaan: seberapa mudah dibuat (Feasibility), dan seberapa besar manfaatnya (Impact).</p>
+          <div class="hero-cta">
+            <button class="btn-amber" data-go="dashboard">Buka dashboard</button>
+            <button class="btn-line" data-go="input">Tambah ide</button>
+          </div>
+          <ul class="crew" id="crew" aria-label="Anggota kelompok">
+            <li>Andini Novriani</li><li>Reisya Auliaul Jannah</li><li>Nursyifa Fauziah</li><li>Oktavia Indriani</li>
+          </ul>
+        </div>
+
+        <aside class="nota" id="homeNota" aria-label="Ide terpilih">
+          <div class="nota-top"><span>Ide terpilih</span><span class="stamp">Prioritas</span></div>
+          <h2>Formulir Pemesanan Otomatis</h2>
+          <p>Mengganti pencatatan pesanan manual di WA dengan formulir pemesanan otomatis di web agar rekap lebih mudah.</p>
+          <dl class="nota-rows">
+            <div><dt>Feasibility</dt><dd>5</dd></div>
+            <div><dt>Impact</dt><dd>5</dd></div>
+            <div class="sum"><dt>Total</dt><dd>10/10</dd></div>
+          </dl>
+        </aside>
+      </div>
+
+      <ol class="flow">
+        <li><b>Catat ide</b><span>Tulis ide hasil SCAMPER dan beri skor 1–5 untuk Feasibility dan Impact.</span><button class="mini" data-go="input">Ke Input Ide</button></li>
+        <li><b>Lihat petanya</b><span>Setiap ide otomatis masuk ke salah satu dari empat kuadran prioritas.</span><button class="mini" data-go="grafik">Ke Grafik Matriks</button></li>
+        <li><b>Pilih dan laporkan</b><span>Tentukan satu ide utama, uji ke calon pembeli, lalu cetak laporannya.</span><button class="mini" data-go="survei">Ke Survei &amp; Pilihan</button></li>
+      </ol>
+    </section>
+
+    <!-- ===== Dashboard ===== -->
+    <section id="dashboard" class="sec">
+      <div class="page-head">
+        <div><h1>Dashboard Validasi Ide</h1><p>Matriks Prioritas Feasibility vs Impact · Sistem Pemesanan UMKM</p></div>
+        <span class="pill"><i class="dot"></i><span id="countPill">0 Ide Terdaftar</span></span>
+      </div>
+      <div class="grid4" id="kpi"></div>
+      <div class="row g-3 mt-1">
+        <div class="col-xl-8"><div class="card-s h-100"><h3 class="ct"><i class="bi bi-grid"></i> Peta Matriks Feasibility vs Impact</h3><div class="cv"><canvas id="sc-dash"></canvas></div></div></div>
+        <div class="col-xl-4"><div id="spot" class="spot h-100"></div></div>
+      </div>
+      <h2 class="sub">Sebaran per kuadran</h2>
+      <div class="grid4" id="quadRow"></div>
+    </section>
+
+    <!-- ===== Input Ide ===== -->
+    <section id="input" class="sec">
+      <div class="page-head"><div><h1>Input Ide</h1><p>Tambah atau ubah ide beserta skor Feasibility &amp; Impact</p></div></div>
+      <div class="row g-3">
+        <div class="col-lg-7"><div class="card-s">
+          <h3 class="ct" id="formTitle">Tambah Ide Baru</h3>
+          <div id="f-alert" class="alert alert-danger py-2 d-none" role="alert"></div>
+          <label class="lb" for="f-name">Nama Ide *</label><input id="f-name" class="form-control" maxlength="80" placeholder="Contoh: Formulir Pemesanan Otomatis">
+          <div class="row g-2 mt-1">
+            <div class="col-md-6"><label class="lb" for="f-scamper">Teknik SCAMPER</label><select id="f-scamper" class="form-select"></select></div>
+            <div class="col-md-6"><label class="lb" for="f-target">Target Pengguna</label><select id="f-target" class="form-select"></select></div>
+          </div>
+          <label class="lb mt-2" for="f-desc">Deskripsi Singkat (opsional)</label><textarea id="f-desc" class="form-control" rows="3" maxlength="300"></textarea>
+          <div class="row g-2 mt-1">
+            <div class="col-md-6"><label class="lb" for="f-f">Skor Feasibility (1–5)</label><select id="f-f" class="form-select"></select></div>
+            <div class="col-md-6"><label class="lb" for="f-i">Skor Impact (1–5)</label><select id="f-i" class="form-select"></select></div>
+          </div>
+          <div class="d-flex gap-2 mt-3"><button class="btn-amber" id="f-save">Simpan Ide</button><button class="btn-line d-none" id="f-cancel">Batal Edit</button></div>
+        </div></div>
+        <div class="col-lg-5">
+          <div class="card-s mb-3"><h3 class="ct">Live Score Preview</h3><div id="preview"></div></div>
+          <div class="card-s small"><h3 class="ct">Panduan SCAMPER &amp; Kuadran</h3>
+            <p class="mb-1"><b>S</b>ubstitute · <b>C</b>ombine · <b>A</b>dapt · <b>M</b>odify/Magnify · <b>P</b>ut to another use · <b>E</b>liminate · <b>R</b>everse</p>
+            <p class="mb-1">Skala 1–5. <b>Total = Feasibility + Impact</b>. Nilai ≥ 4 dianggap Tinggi.</p>
+            <ul class="guide mb-0">
+              <li style="--c:#0F8A4F"><b>Prioritas Utama</b>: F ≥ 4 &amp; I ≥ 4</li>
+              <li style="--c:#E8710A"><b>Potensi</b>: F &lt; 4 &amp; I ≥ 4</li>
+              <li style="--c:#2F5BEA"><b>Pertimbangkan</b>: F ≥ 4 &amp; I &lt; 4</li>
+              <li style="--c:#6B7280"><b>Tunda</b>: F &lt; 4 &amp; I &lt; 4</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Tabel Validasi ===== -->
+    <section id="tabel" class="sec">
+      <div class="page-head"><div><h1>Tabel Validasi</h1><p>Cari, filter, urutkan, dan ekspor data ide</p></div></div>
+      <div class="card-s">
+        <div class="row g-2 mb-3">
+          <div class="col-lg-3"><input id="t-q" class="form-control" placeholder="Cari nama ide…" aria-label="Cari nama ide"></div>
+          <div class="col-6 col-lg-2"><select id="t-quad" class="form-select" aria-label="Filter kuadran"><option value="">Semua Kuadran</option></select></div>
+          <div class="col-6 col-lg-2"><select id="t-target" class="form-select" aria-label="Filter target"><option value="">Semua Target</option></select></div>
+          <div class="col-lg-2"><select id="t-sort" class="form-select" aria-label="Urutkan"><option value="">Urutan Asli</option><option value="tot">Total Skor Tertinggi</option><option value="f">Feasibility Tertinggi</option><option value="i">Impact Tertinggi</option><option value="az">Nama A–Z</option></select></div>
+          <div class="col-lg-3 d-flex gap-2"><button class="btn-line" data-act="csv">CSV</button><button class="btn-line" data-act="json">JSON</button><button class="btn-line danger" data-act="reset">Reset</button></div>
+        </div>
+        <div class="table-responsive"><table class="tbl"><thead><tr><th>No</th><th>Nama Ide</th><th>Target</th><th>F</th><th>I</th><th>Total</th><th>Kuadran</th><th>Aksi</th></tr></thead><tbody id="tbody"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- ===== Grafik Matriks ===== -->
+    <section id="grafik" class="sec">
+      <div class="page-head"><div><h1>Grafik Matriks</h1><p>Analisis visual Feasibility vs Impact</p></div></div>
+      <div class="row g-3">
+        <div class="col-xl-6"><div class="card-s"><h3 class="ct">Matriks Feasibility vs Impact</h3><div class="cv tall"><canvas id="sc-graf"></canvas></div><p class="foot" id="fn-graf"></p></div></div>
+        <div class="col-xl-6"><div class="card-s"><h3 class="ct">Perbandingan Total Skor</h3><div class="cv tall"><canvas id="bar-graf"></canvas></div></div></div>
+      </div>
+    </section>
+
+    <!-- ===== Survei & Pilihan ===== -->
+    <section id="survei" class="sec">
+      <div class="page-head"><div><h1>Survei &amp; Pilihan</h1><p>Penentuan ide prioritas, catatan kelompok, dan mini survei responden</p></div></div>
+      <div class="card-s mb-3"><h3 class="ct">Penentuan 1 Ide Prioritas Utama</h3><div id="tie"></div></div>
+      <div class="card-s mb-3"><h3 class="ct">Catatan Pertimbangan Kelompok</h3><textarea id="note" class="form-control" rows="5" aria-label="Catatan pertimbangan kelompok"></textarea><div class="d-flex justify-content-between align-items-center mt-2"><small class="text-muted">Tersimpan otomatis.</small><button class="btn-line" data-act="note">Pulihkan Catatan Default</button></div></div>
+      <div class="card-s"><h3 class="ct">Mini Simulasi Survei Calon Pembeli</h3>
+        <div class="row g-2">
+          <div class="col-md-4"><label class="lb" for="s-idea">Ide</label><select id="s-idea" class="form-select"></select></div>
+          <div class="col-md-4"><label class="lb" for="s-name">Nama Responden</label><input id="s-name" class="form-control" placeholder="Responden #1"></div>
+          <div class="col-md-4"><label class="lb" for="s-score">Skor Impact</label><select id="s-score" class="form-select"></select></div>
+          <div class="col-md-9"><label class="lb" for="s-com">Komentar Singkat</label><input id="s-com" class="form-control" maxlength="120"></div>
+          <div class="col-md-3 d-flex align-items-end"><button class="btn-amber w-100" data-act="addResp">Tambah Respons</button></div>
+        </div>
+        <div id="surveyList" class="mt-3"></div>
+      </div>
+    </section>
+
+    <!-- ===== Laporan ===== -->
+    <section id="laporan" class="sec">
+      <div class="d-flex justify-content-end mb-2 no-print"><button class="btn-amber" data-act="print"><i class="bi bi-printer"></i> Cetak PDF</button></div>
+      <div class="card-s report" id="report"></div>
+    </section>
+
+  </main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
